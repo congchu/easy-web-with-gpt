@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>사용자 입력 방식 한눈에 보기 - 강의 자료</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Range Slider 커스텀 스타일 */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #667eea;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #667eea;
+      cursor: pointer;
+      border: none;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+  </style>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-indigo-500 via-purple-500 to-purple-600 py-5 px-5">
+  <div class="max-w-7xl mx-auto bg-white rounded-3xl shadow-2xl p-8 md:p-10 my-5">
+    <!-- 페이지 헤더 -->
+    <header class="text-center mb-12 pb-8 border-b-2 border-gray-100">
+      <h1 class="text-4xl md:text-5xl font-bold text-indigo-600 mb-3">사용자 입력 방식 한눈에 보기</h1>
+      <p class="text-xl md:text-2xl text-gray-600 mb-6">같은 질문, 다른 입력 방식</p>
+      <div class="mt-6 text-gray-600">
+        <p class="mb-2 text-lg">입력 방식에 따라 사용자의 경험은 크게 달라집니다.</p>
+        <p class="text-lg font-semibold text-indigo-700">입력 UI는 단순한 디자인 요소가 아니라, 사용자 행동을 설계하는 도구입니다.</p>
+      </div>
+    </header>
+
+    <!-- 질문 예시 1: 하루 사용 패턴 -->
+    <section class="mb-16 p-8 bg-gray-50 rounded-2xl border border-gray-200">
+      <h2 class="text-2xl md:text-3xl font-semibold text-gray-800 mb-8">당신의 하루 사용 패턴은 어떤가요?</h2>
+
+      <!-- Radio 버튼 -->
+      <div class="mb-12 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- 왼쪽: UI -->
+        <div class="p-6 bg-white rounded-xl shadow-md">
+          <h3 class="text-xl font-semibold text-indigo-600 mb-5">① Radio 버튼</h3>
+          <div class="flex flex-col gap-3">
+            <label class="flex items-center cursor-pointer p-3 rounded-lg hover:bg-gray-100 transition-colors">
+              <input type="radio" name="usage1" value="거의 안 씀" data-question="당신의 하루 사용 패턴은 어떤가요?"
+                class="w-5 h-5 mr-3 cursor-pointer accent-indigo-600">
+              <span class="text-lg">거의 안 씀</span>
+            </label>
+            <label class="flex items-center cursor-pointer p-3 rounded-lg hover:bg-gray-100 transition-colors">
+              <input type="radio" name="usage1" value="가끔 씀" data-question="당신의 하루 사용 패턴은 어떤가요?"
+                class="w-5 h-5 mr-3 cursor-pointer accent-indigo-600">
+              <span class="text-lg">가끔 씀</span>
+            </label>
+            <label class="flex items-center cursor-pointer p-3 rounded-lg hover:bg-gray-100 transition-colors">
+              <input type="radio" name="usage1" value="자주 씀" data-question="당신의 하루 사용 패턴은 어떤가요?"
+                class="w-5 h-5 mr-3 cursor-pointer accent-indigo-600">
+              <span class="text-lg">자주 씀</span>
+            </label>
+          </div>
+          <div class="result mt-4 p-3 bg-blue-50 border-l-4 border-indigo-600 rounded text-sm text-gray-800 hidden"
+            data-demo="usage1-radio"></div>
+        </div>
+
+        <!-- 오른쪽: 설명 패널 -->
+        <div class="p-6 bg-indigo-50 rounded-xl border-l-4 border-indigo-600">
+          <h4 class="text-lg font-semibold text-indigo-800 mb-4">💡 왜 이 UI를 사용했나요?</h4>
+          <p class="text-gray-700 mb-6 leading-relaxed">
+            이 질문은 <strong>하나의 답만</strong> 필요로 합니다. "어떤가요?"라는 질문은 단일 선택을 암시하고,
+            Radio 버튼은 사용자에게 "반드시 하나만 골라야 한다"는 것을 시각적으로 명확하게 전달합니다.
+          </p>
+
+          <h4 class="text-lg font-semibold text-indigo-800 mb-4">✨ 이 UI의 장점</h4>
+          <ul class="text-gray-700 mb-6 space-y-2 leading-relaxed">
+            <li>• <strong>모든 선택지가 한눈에 보입니다</strong> - 드롭다운처럼 클릭해야 보이는 게 아닙니다</li>
+            <li>• <strong>인지 부담이 적습니다</strong> - 선택지를 고민의 범위로 제한해줍니다</li>
+            <li>• <strong>입력 실수를 방지합니다</strong> - 직접 타이핑할 필요가 없어 오타가 없습니다</li>
+          </ul>
+
+          <h4 class="text-lg font-semibold text-indigo-800 mb-4">🤔 다른 방식을 쓰면?</h4>
+          <p class="text-gray-700 mb-4 leading-relaxed">
+            만약 <strong>텍스트 입력</strong>을 쓴다면? 사용자는 "거의 안 씀", "가끔 씀", "자주 씀" 중 어떤 표현을 써야 할지 고민하게 됩니다.
+            "가끔"과 "자주"의 경계는 어디일까요? 입력을 요구하면 사용자는 잠시 멈춥니다.
+          </p>
+          <p class="text-gray-700 mb-6 leading-relaxed">
+            <strong>Select 드롭다운</strong>을 쓴다면? 선택지가 3개뿐인데 드롭다운을 열어야 하는 번거로움이 생깁니다.
+            선택지가 적을 때는 모두 보여주는 게 더 직관적입니다.
+          </p>
+
+          <h4 class="text-lg font-semibold text-indigo-800 mb-4">📌 실무에서 이런 곳에 쓰입니다</h4>
+          <ul class="text-gray-700 space-y-1 leading-relaxed">
+            <li>• 설문조사: 성별, 연령대, 만족도 등 단일 선택 질문</li>
+            <li>• 회원가입: 약관 동의 여부</li>
+            <li>• 설정 페이지: 테마 선택, 언어 선택</li>
+            <li>• 주문/결제: 배송 방법 선택</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Select 드롭다운 -->
+      <div class="mb-12 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- 왼쪽: UI -->
+        <div class="p-6 bg-white rounded-xl shadow-md">
+          <h3 class="text-xl font-semibold text-indigo-600 mb-5">② Select (드롭다운)</h3>
+          <select
+            class="select-input w-full p-3 text-lg border-2 border-gray-300 rounded-lg bg-white cursor-pointer focus:outline-none focus:border-indigo-600 transition-colors"
+            data-question="당신의 하루 사용 패턴은 어떤가요?" data-demo="usage1-select">
+            <option value="">선택해주세요</option>
+            <option value="거의 안 씀">거의 안 씀</option>
+            <option value="가끔 씀">가끔 씀</option>
+            <option value="자주 씀">자주 씀</option>
+          </select>
+          <div class="result mt-4 p-3 bg-blue-50 border-l-4 border-indigo-600 rounded text-sm text-gray-800 hidden"
+            data-demo="usage1-select"></div>
+        </div>
+
+        <!-- 오른쪽: 설명 패널 -->
+        <div class="p-6 bg-indigo-50 rounded-xl border-l-4 border-indigo-600">
+          <h4 class="text-lg font-semibold text-indigo-800 mb-4">💡 왜 이 UI를 사용했나요?</h4>
+          <p class="text-gray-700 mb-6 leading-relaxed">
+            선택지가 <strong>5개 이상</strong>이 되면 Radio 버튼은 화면을 많이 차지합니다.
+            드롭다운은 공간을 절약하면서도 모든 선택지를 담을 수 있습니다.
+            특히 <strong>선택지가 많을수록</strong> 드롭다운의 장점이 드러납니다.
+          </p>
+
+          <h4 class="text-lg font-semibold text-indigo-800 mb-4">✨ 이 UI의 장점</h4>
+          <ul class="text-gray-700 mb-6 space-y-2 leading-relaxed">
+            <li>• <strong>공간 효율적입니다</strong> - 화면을 적게 차지합니다</li>
+            <li>• <strong>많은 선택지를 담을 수 있습니다</strong> - 10개, 20개도 가능합니다</li>
+            <li>• <strong>정렬과 검색이 쉽습니다</strong> - 알파벳순, 숫자순 등으로 정리하기 좋습니다</li>
+          </ul>
+
+          <h4 class="text-lg font-semibold text-indigo-800 mb-4">🤔 다른 방식을 쓰면?</h4>
+          <p class="text-gray-700 mb-4 leading-relaxed">
+            선택지가 3개뿐인데 <strong>드롭다운</strong>을 쓰면? 사용자는 "왜 클릭해야 하나?"라고 느낄 수 있습니다.
+            선택지가 적을 때는 모두 보여주는 게 더 직관적입니다.
+          </p>
+          <p class="text-gray-700 mb-6 leading-relaxed">
+            선택지가 20개인데 <strong>Radio 버튼</strong>을 쓰면? 화면이 길어지고 스크롤이 필요해집니다.
+            사용자는 원하는 항목을 찾기 위해 위아래로 스크롤해야 하는 불편함을 겪습니다.
+          </p>
+
+          <h4 class="text-lg font-semibold text-indigo-800 mb-4">📌 실무에서 이런 곳에 쓰입니다</h4>
+          <ul class="text-gray-700 space-y-1 leading-relaxed">
+            <li>• 주소 선택: 시/도, 시/군/구 선택</li>
+            <li>• 국가/지역 선택: 긴 목록의 국가 리스트</li>
+            <li>• 카테고리 선택: 상품 카테고리, 게시판 분류</li>
+            <li>• 날짜/시간 선택: 년도, 월 선택</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 버튼형 선택 -->
+      <div class="mb-12 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- 왼쪽: UI -->
+        <div class="p-6 bg-white rounded-xl shadow-md">
+          <h3 class="text-xl font-semibold text-indigo-600 mb-5">③ 버튼형 선택 (카드/세그먼트)</h3>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button
+              class="choice-button flex-1 min-w-[120px] px-6 py-3 text-lg border-2 border-gray-300 rounded-lg bg-white text-gray-800 cursor-pointer transition-all font-medium hover:border-indigo-600 hover:bg-indigo-50"
+              data-value="거의 안 씀" data-question="당신의 하루 사용 패턴은 어떤가요?" data-demo="usage1-button">거의 안 씀</button>
+            <button
+              class="choice-button flex-1 min-w-[120px] px-6 py-3 text-lg border-2 border-gray-300 rounded-lg bg-white text-gray-800 cursor-pointer transition-all font-medium hover:border-indigo-600 hover:bg-indigo-50"
+              data-value="가끔 씀" data-question="당신의 하루 사용 패턴은 어떤가요?" data-demo="usage1-button">가끔 씀</button>
+            <button
+              class="choice-button flex-1 min-w-[120px] px-6 py-3 text-lg border-2 border-gray-300 rounded-lg bg-white text-gray-800 cursor-pointer transition-all font-medium hover:border-indigo-600 hover:bg-indigo-50"
+              data-value="자주 씀" data-question="당신의 하루 사용 패턴은 어떤가요?" data-demo="usage1-button">자주 씀</button>
+          </div>
+          <div class="result mt-4 p-3 bg-blue-50 border-l-4 border-indigo-600 rounded text-sm text-gray-800 hidden"
+            data-demo="usage1-button"></div>
+        </div>
+
+        <!-- 오른쪽: 설명 패널 -->
+        <div class="p-6 bg-indigo-50 rounded-xl border-l-4 border-indigo-600">
+          <h4 class="text-lg font-semibold text-indigo-800 mb-4">💡 왜 이 UI를 사용했나요?</h4>
+          <p class="text-gray-700 mb-6 leading-relaxed">
+            버튼은 <strong>클릭 영역이 크고</strong> 시각적으로 명확합니다.
+            특히 <strong>모바일</strong>에서 손가락으로 터치하기에 가장 편한 형태입니다.
+            Radio 버튼보다 터치하기 쉽고, 드롭다운보다 선택지가 바로 보입니다.
+          </p>
+
+          <h4 class="text-lg font-semibold text-indigo-800 mb-4">✨ 이 UI의 장점</h4>
+          <ul class="text-gray-700 mb-6 space-y-2 leading-relaxed">
+            <li>• <strong>터치하기 쉽습니다</strong> - 모바일에서 작은 Radio 버튼보다 훨씬 편합니다</li>
+            <li>• <strong>시각적 피드백이 명확합니다</strong> - 클릭하면 바로 색이 바뀌어 선택됨을 알 수 있습니다</li>
+            <li>• <strong>선택지가 한눈에 보입니다</strong> - 드롭다운처럼 열어볼 필요가 없습니다</li>
+            <li>• <strong>현대적이고 친근한 느낌</strong> - 최근 앱과 웹사이트에서 많이 쓰는 패턴입니다</li>
+          </ul>
+
+          <h4 class="text-lg font-semibold text-indigo-800 mb-4">🤔 다른 방식을 쓰면?</h4>
+          <p class="text-gray-700 mb-4 leading-relaxed">
+            <strong>Radio 버튼</strong>을 모바일에서 쓰면? 작은 원을 정확히 터치해야 해서 불편합니다.
+            특히 손가락이 큰 사람이나 작은 화면에서는 더욱 어렵습니다.
+          </p>
+          <p class="text-gray-700 mb-6 leading-relaxed">
+            <strong>드롭다운</strong>을 쓰면? 선택지를 보려면 한 번 더 클릭해야 합니다.
+            선택지가 3~5개 정도로 적을 때는 모두 보여주는 게 더 빠릅니다.
+          </p>
+
+          <h4 class="text-lg font-semibold text-indigo-800 mb-4">📌 실무에서 이런 곳에 쓰입니다</h4>
+          <ul class="text-gray-700 space-y-1 leading-relaxed">
+            <li>• 모바일 앱: 설정 옵션, 필터 선택</li>
+            <li>• 쇼핑몰: 상품 옵션 선택 (색상, 사이즈)</li>
+            <li>• 예약 서비스: 시간대 선택, 인원 수 선택</li>
+            <li>• 설문 앱: 만족도, 중요도 선택</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 질문 예시 2: 중요한 기능 -->
+    <section class="mb-16 p-8 bg-gray-50 rounded-2xl border border-gray-200">
+      <h2 class="text-2xl md:text-3xl font-semibold text-gray-800 mb-8">어떤 기능이 가장 중요하신가요? (중복 선택 가능)</h2>
+
+      <!-- Checkbox -->
+      <div class="mb-12 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- 왼쪽: UI -->
+        <div class="p-6 bg-white rounded-xl shadow-md">
+          <h3 class="text-xl font-semibold text-indigo-600 mb-5">① Checkbox</h3>
+          <div class="flex flex-col gap-3">
+            <label class="flex items-center cursor-pointer p-3 rounded-lg hover:bg-gray-100 transition-colors">
+              <input type="checkbox" value="가격" data-question="어떤 기능이 가장 중요하신가요?" data-demo="feature-checkbox"
+                class="w-5 h-5 mr-3 cursor-pointer accent-indigo-600">
+              <span class="text-lg">가격</span>
+            </label>
+            <label class="flex items-center cursor-pointer p-3 rounded-lg hover:bg-gray-100 transition-colors">
+              <input type="checkbox" value="디자인" data-question="어떤 기능이 가장 중요하신가요?" data-demo="feature-checkbox"
+                class="w-5 h-5 mr-3 cursor-pointer accent-indigo-600">
+              <span class="text-lg">디자인</span>
+            </label>
+            <label class="flex items-center cursor-pointer p-3 rounded-lg hover:bg-gray-100 transition-colors">
+              <input type="checkbox" value="속도" data-question="어떤 기능이 가장 중요하신가요?" data-demo="feature-checkbox"
+                class="w-5 h-5 mr-3 cursor-pointer accent-indigo-600">
+              <span class="text-lg">속도</span>
+            </label>
+            <label class="flex items-center cursor-pointer p-3 rounded-lg hover:bg-gray-100 transition-colors">
+              <input type="checkbox" value="안정성" data-question="어떤 기능이 가장 중요하신가요?" data-demo="feature-checkbox"
+                class="w-5 h-5 mr-3 cursor-pointer accent-indigo-600">
+              <span class="text-lg">안정성</span>
+            </label>
+          </div>
+          <div class="result mt-4 p-3 bg-blue-50 border-l-4 border-indigo-600 rounded text-sm text-gray-800 hidden"
+            data-demo="feature-checkbox"></div>
+        </div>
+
+        <!-- 오른쪽: 설명 패널 -->
+        <div class="p-6 bg-indigo-50 rounded-xl border-l-4 border-indigo-600">
+          <h4 class="text-lg font-semibold text-indigo-800 mb-4">💡 왜 이 UI를 사용했나요?</h4>
+          <p class="text-gray-700 mb-6 leading-relaxed">
+            이 질문은 <strong>"가장 중요하신가요?"</strong>라고 물었지만, 실제로는 <strong>여러 개를 선택</strong>할 수 있습니다.
+            Checkbox는 "하나만"이 아니라 "여러 개 선택 가능"을 시각적으로 명확하게 전달합니다.
+            사용자는 체크박스를 보는 순간 "아, 여러 개 골라도 되구나"를 즉시 이해합니다.
+          </p>
+
+          <h4 class="text-lg font-semibold text-indigo-800 mb-4">✨ 이 UI의 장점</h4>
+          <ul class="text-gray-700 mb-6 space-y-2 leading-relaxed">
+            <li>• <strong>다중 선택이 명확합니다</strong> - Radio와 달리 여러 개 선택 가능함을 직관적으로 알 수 있습니다</li>
+            <li>• <strong>선택 상태가 시각적으로 분명합니다</strong> - 체크된 항목이 한눈에 보입니다</li>
+            <li>• <strong>선택 취소가 쉽습니다</strong> - 다시 클릭하면 바로 해제됩니다</li>
+            <li>• <strong>전체 선택/해제 기능</strong>과 함께 쓰기 좋습니다</li>
+          </ul>
+
+          <h4 class="text-lg font-semibold text-indigo-800 mb-4">🤔 다른 방식을 쓰면?</h4>
+          <p class="text-gray-700 mb-4 leading-relaxed">
+            <strong>Radio 버튼</strong>을 쓴다면? 사용자는 "하나만 골라야 하나?"라고 생각하고,
+            여러 개를 선택하고 싶어도 선택지가 없어서 답답함을 느낍니다.
+            질문의 의도와 UI가 맞지 않으면 사용자는 혼란스러워합니다.
+          </p>
+          <p class="text-gray-700 mb-6 leading-relaxed">
+            <strong>텍스트 입력</strong>을 쓴다면? 사용자는 "가격, 디자인, 속도"를 쉼표로 구분해야 할지,
+            줄바꿈으로 해야 할지 고민합니다. 그리고 오타가 발생할 수 있습니다.
+          </p>
+
+          <h4 class="text-lg font-semibold text-indigo-800 mb-4">📌 실무에서 이런 곳에 쓰입니다</h4>
+          <ul class="text-gray-700 space-y-1 leading-relaxed">
+            <li>• 관심사 선택: 회원가입 시 관심 분야 다중 선택</li>
+            <li>• 필터링: 상품 필터 (브랜드, 가격대, 기능 등)</li>
+            <li>• 권한 설정: 관리자 페이지에서 권한 부여</li>
+            <li>• 알림 설정: 받고 싶은 알림 종류 선택</li>
+            <li>• 설문조사: 복수 응답 가능한 질문</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Chip/태그 선택 -->
+      <div class="mb-12 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- 왼쪽: UI -->
+        <div class="p-6 bg-white rounded-xl shadow-md">
+          <h3 class="text-xl font-semibold text-indigo-600 mb-5">② Chip / 태그 선택 UI</h3>
+          <div class="flex flex-wrap gap-3 justify-center sm:justify-start">
+            <button
+              class="chip px-5 py-2 text-base border-2 border-gray-300 rounded-full bg-white text-gray-800 cursor-pointer transition-all font-medium hover:border-indigo-600 hover:bg-indigo-50"
+              data-value="가격" data-question="어떤 기능이 가장 중요하신가요?" data-demo="feature-chip">가격</button>
+            <button
+              class="chip px-5 py-2 text-base border-2 border-gray-300 rounded-full bg-white text-gray-800 cursor-pointer transition-all font-medium hover:border-indigo-600 hover:bg-indigo-50"
+              data-value="디자인" data-question="어떤 기능이 가장 중요하신가요?" data-demo="feature-chip">디자인</button>
+            <button
+              class="chip px-5 py-2 text-base border-2 border-gray-300 rounded-full bg-white text-gray-800 cursor-pointer transition-all font-medium hover:border-indigo-600 hover:bg-indigo-50"
+              data-value="속도" data-question="어떤 기능이 가장 중요하신가요?" data-demo="feature-chip">속도</button>
+            <button
+              class="chip px-5 py-2 text-base border-2 border-gray-300 rounded-full bg-white text-gray-800 cursor-pointer transition-all font-medium hover:border-indigo-600 hover:bg-indigo-50"
+              data-value="안정성" data-question="어떤 기능이 가장 중요하신가요?" data-demo="feature-chip">안정성</button>
+          </div>
+          <div class="result mt-4 p-3 bg-blue-50 border-l-4 border-indigo-600 rounded text-sm text-gray-800 hidden"
+            data-demo="feature-chip"></div>
+        </div>
+
+        <!-- 오른쪽: 설명 패널 -->
+        <div class="p-6 bg-indigo-50 rounded-xl border-l-4 border-indigo-600">
+          <h4 class="text-lg font-semibold text-indigo-800 mb-4">💡 왜 이 UI를 사용했나요?</h4>
+          <p class="text-gray-700 mb-6 leading-relaxed">
+            Chip은 Checkbox와 같은 기능을 하지만, <strong>더 시각적으로 매력적</strong>입니다.
+            둥근 모서리와 색상 변화로 선택 상태를 명확하게 보여주고,
+            특히 <strong>태그나 카테고리</strong>를 선택할 때 자연스러운 느낌을 줍니다.
+            사용자는 "태그를 고르는" 느낌으로 더 편안하게 선택할 수 있습니다.
+          </p>
+
+          <h4 class="text-lg font-semibold text-indigo-800 mb-4">✨ 이 UI의 장점</h4>
+          <ul class="text-gray-700 mb-6 space-y-2 leading-relaxed">
+            <li>• <strong>시각적으로 매력적입니다</strong> - Checkbox보다 더 현대적이고 친근한 느낌</li>
+            <li>• <strong>터치하기 쉽습니다</strong> - 모바일에서 버튼처럼 클릭하기 편합니다</li>
+            <li>• <strong>선택 상태가 명확합니다</strong> - 색상 변화로 선택됨을 즉시 알 수 있습니다</li>
+            <li>• <strong>공간 활용이 좋습니다</strong> - 여러 줄로 배치하기 쉬워 선택지가 많을 때 유리합니다</li>
+          </ul>
+
+          <h4 class="text-lg font-semibold text-indigo-800 mb-4">🤔 다른 방식을 쓰면?</h4>
+          <p class="text-gray-700 mb-4 leading-relaxed">
+            <strong>Checkbox</strong>를 쓴다면? 기능적으로는 동일하지만, 시각적으로는 조금 딱딱해 보일 수 있습니다.
+            특히 젊은 사용자나 모바일 앱에서는 Chip이 더 친숙하게 느껴집니다.
+          </p>
+          <p class="text-gray-700 mb-6 leading-relaxed">
+            <strong>드롭다운</strong>을 쓴다면? 다중 선택 드롭다운은 구현이 복잡하고,
+            선택된 항목을 확인하기 위해 드롭다운을 다시 열어봐야 하는 불편함이 있습니다.
+          </p>
+
+          <h4 class="text-lg font-semibold text-indigo-800 mb-4">📌 실무에서 이런 곳에 쓰입니다</h4>
+          <ul class="text-gray-700 space-y-1 leading-relaxed">
+            <li>• 관심사/태그 선택: SNS 프로필, 관심사 설정</li>
+            <li>• 필터링: 쇼핑몰 상품 필터, 검색 필터</li>
+            <li>• 스킬/능력 선택: 이력서 작성, 프로필 설정</li>
+            <li>• 카테고리 선택: 블로그 카테고리, 게시판 분류</li>
+            <li>• 모바일 앱: 설정 옵션, 알림 종류 선택</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 질문 예시 3: 월 사용 예산 -->
+    <section class="mb-16 p-8 bg-gray-50 rounded-2xl border border-gray-200">
+      <h2 class="text-2xl md:text-3xl font-semibold text-gray-800 mb-8">월 사용 예산은 어느 정도인가요?</h2>
+
+      <!-- Number Input -->
+      <div class="mb-12 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- 왼쪽: UI -->
+        <div class="p-6 bg-white rounded-xl shadow-md">
+          <h3 class="text-xl font-semibold text-indigo-600 mb-5">① Number Input</h3>
+          <input type="number"
+            class="number-input w-full p-3 text-lg border-2 border-gray-300 rounded-lg focus:outline-none focus:border-indigo-600 transition-colors"
+            placeholder="숫자를 입력하세요" min="0" max="100000" step="1000" data-question="월 사용 예산은 어느 정도인가요?"
+            data-demo="budget-number">
+          <div class="result mt-4 p-3 bg-blue-50 border-l-4 border-indigo-600 rounded text-sm text-gray-800 hidden"
+            data-demo="budget-number"></div>
+        </div>
+
+        <!-- 오른쪽: 설명 패널 -->
+        <div class="p-6 bg-indigo-50 rounded-xl border-l-4 border-indigo-600">
+          <h4 class="text-lg font-semibold text-indigo-800 mb-4">💡 왜 이 UI를 사용했나요?</h4>
+          <p class="text-gray-700 mb-6 leading-relaxed">
+            예산은 <strong>사람마다 다르고</strong>, 선택지로 나누기 어려운 값입니다.
+            "10,000원", "25,000원", "50,000원"처럼 정해진 선택지가 아니라
+            사용자가 <strong>자유롭게 입력</strong>할 수 있어야 합니다.
+            Number Input은 정확한 숫자 입력을 요구하는 상황에 적합합니다.
+          </p>
+
+          <h4 class="text-lg font-semibold text-indigo-800 mb-4">✨ 이 UI의 장점</h4>
+          <ul class="text-gray-700 mb-6 space-y-2 leading-relaxed">
+            <li>• <strong>자유로운 입력이 가능합니다</strong> - 사용자가 원하는 정확한 값을 입력할 수 있습니다</li>
+            <li>• <strong>키보드 입력이 빠릅니다</strong> - 숫자만 입력하면 되어 타이핑이 간단합니다</li>
+            <li>• <strong>정확한 데이터를 얻을 수 있습니다</strong> - "약 3만원"이 아니라 "32,000원"처럼 정확한 값을 받을 수 있습니다</li>
+          </ul>
+
+          <h4 class="text-lg font-semibold text-indigo-800 mb-4">🤔 다른 방식을 쓰면?</h4>
+          <p class="text-gray-700 mb-4 leading-relaxed">
+            <strong>선택지(Radio/Select)</strong>를 쓴다면? "10,000원", "30,000원", "50,000원" 같은 선택지를 만들면,
+            사용자는 "25,000원을 쓰고 싶은데 선택지가 없네?"라고 느낍니다.
+            예산처럼 개인차가 큰 값은 선택지로 제한하면 사용자 경험이 나빠집니다.
+          </p>
+          <p class="text-gray-700 mb-6 leading-relaxed">
+            하지만 입력을 요구하면 사용자는 <strong>잠시 멈춥니다</strong>.
+            "얼마를 써야 하지?" 고민하게 되고, 이는 <strong>인지 부담</strong>을 만듭니다.
+            그래서 때로는 Range Slider처럼 범위를 보여주는 게 더 나을 수 있습니다.
+          </p>
+
+          <h4 class="text-lg font-semibold text-indigo-800 mb-4">📌 실무에서 이런 곳에 쓰입니다</h4>
+          <ul class="text-gray-700 space-y-1 leading-relaxed">
+            <li>• 예산 입력: 프로젝트 예산, 구매 예산</li>
+            <li>• 수량 입력: 상품 수량, 인원 수</li>
+            <li>• 금액 입력: 결제 금액, 송금 금액</li>
+            <li>• 설정값 입력: 최대값, 최소값 등 정확한 숫자가 필요한 경우</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Range Slider -->
+      <div class="mb-12 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- 왼쪽: UI -->
+        <div class="p-6 bg-white rounded-xl shadow-md">
+          <h3 class="text-xl font-semibold text-indigo-600 mb-5">② Range Slider</h3>
+          <div class="my-5">
+            <input type="range" class="range-slider w-full h-2 bg-gray-300 rounded-lg appearance-none cursor-pointer"
+              min="0" max="100000" step="1000" value="50000" data-question="월 사용 예산은 어느 정도인가요?"
+              data-demo="budget-slider">
+            <div class="flex justify-between items-center mt-3 text-sm text-gray-600">
+              <span>0원</span>
+              <span class="slider-value font-semibold text-indigo-600 text-lg" data-demo="budget-slider">50,000원</span>
+              <span>100,000원</span>
+            </div>
+          </div>
+          <div class="result mt-4 p-3 bg-blue-50 border-l-4 border-indigo-600 rounded text-sm text-gray-800 hidden"
+            data-demo="budget-slider"></div>
+        </div>
+
+        <!-- 오른쪽: 설명 패널 -->
+        <div class="p-6 bg-indigo-50 rounded-xl border-l-4 border-indigo-600">
+          <h4 class="text-lg font-semibold text-indigo-800 mb-4">💡 왜 이 UI를 사용했나요?</h4>
+          <p class="text-gray-700 mb-6 leading-relaxed">
+            예산처럼 <strong>범위가 있는 값</strong>을 입력할 때, Slider는 사용자에게
+            "0원부터 100,000원까지 선택할 수 있어요"라는 것을 <strong>시각적으로</strong> 보여줍니다.
+            Number Input처럼 정확한 값을 요구하지 않고, <strong>대략적인 범위</strong>를 선택하게 만듭니다.
+            이는 사용자의 인지 부담을 줄입니다.
+          </p>
+
+          <h4 class="text-lg font-semibold text-indigo-800 mb-4">✨ 이 UI의 장점</h4>
+          <ul class="text-gray-700 mb-6 space-y-2 leading-relaxed">
+            <li>• <strong>인지 부담이 적습니다</strong> - 정확한 숫자를 입력할 필요가 없어 "대략 이 정도"만 선택하면 됩니다</li>
+            <li>• <strong>범위를 시각적으로 이해할 수 있습니다</strong> - 최소값과 최대값이 바로 보입니다</li>
+            <li>• <strong>즉각적인 피드백</strong> - 슬라이더를 움직이면 값이 실시간으로 바뀝니다</li>
+            <li>• <strong>모바일에서 조작하기 쉽습니다</strong> - 드래그만으로 값을 조절할 수 있습니다</li>
+          </ul>
+
+          <h4 class="text-lg font-semibold text-indigo-800 mb-4">🤔 다른 방식을 쓰면?</h4>
+          <p class="text-gray-700 mb-4 leading-relaxed">
+            <strong>Number Input</strong>을 쓴다면? 사용자는 "얼마를 입력해야 하지?" 고민하게 됩니다.
+            특히 예산처럼 정확한 값이 중요한 게 아니라 대략적인 범위만 필요한 경우,
+            입력을 요구하는 것은 불필요한 부담을 줍니다.
+          </p>
+          <p class="text-gray-700 mb-6 leading-relaxed">
+            <strong>선택지</strong>를 쓴다면? "10,000원", "30,000원", "50,000원" 같은 선택지를 만들면,
+            사용자는 자신의 예산과 정확히 일치하지 않을 때 답답함을 느낍니다.
+            Slider는 그 사이의 값도 선택할 수 있어 더 유연합니다.
+          </p>
+
+          <h4 class="text-lg font-semibold text-indigo-800 mb-4">📌 실무에서 이런 곳에 쓰입니다</h4>
+          <ul class="text-gray-700 space-y-1 leading-relaxed">
+            <li>• 가격 범위 필터: 쇼핑몰에서 가격대 선택</li>
+            <li>• 예산 설정: 서비스 이용 예산, 프로젝트 예산</li>
+            <li>• 설정값 조절: 볼륨, 밝기, 속도 등</li>
+            <li>• 필터링: 연령대, 거리, 기간 등 범위 선택</li>
+            <li>• 추천 서비스: 선호도 조절, 중요도 설정</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 질문 예시 4: 추가 의견 -->
+    <section class="mb-16 p-8 bg-gray-50 rounded-2xl border border-gray-200">
+      <h2 class="text-2xl md:text-3xl font-semibold text-gray-800 mb-8">추가로 하고 싶은 말이 있나요?</h2>
+
+      <!-- Text Input -->
+      <div class="mb-12 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- 왼쪽: UI -->
+        <div class="p-6 bg-white rounded-xl shadow-md">
+          <h3 class="text-xl font-semibold text-indigo-600 mb-5">① Text Input (한 줄)</h3>
+          <input type="text"
+            class="text-input w-full p-3 text-lg border-2 border-gray-300 rounded-lg focus:outline-none focus:border-indigo-600 transition-colors"
+            placeholder="예: 빠른 배송을 원합니다" data-question="추가로 하고 싶은 말이 있나요?" data-demo="comment-text">
+          <div class="result mt-4 p-3 bg-blue-50 border-l-4 border-indigo-600 rounded text-sm text-gray-800 hidden"
+            data-demo="comment-text"></div>
+        </div>
+
+        <!-- 오른쪽: 설명 패널 -->
+        <div class="p-6 bg-indigo-50 rounded-xl border-l-4 border-indigo-600">
+          <h4 class="text-lg font-semibold text-indigo-800 mb-4">💡 왜 이 UI를 사용했나요?</h4>
+          <p class="text-gray-700 mb-6 leading-relaxed">
+            짧은 텍스트, 예를 들어 <strong>이름, 이메일, 제목</strong>처럼
+            한 줄로 충분한 정보를 입력할 때 사용합니다.
+            한 줄 입력은 사용자에게 "짧게 입력하세요"라는 암묵적인 메시지를 전달합니다.
+          </p>
+
+          <h4 class="text-lg font-semibold text-indigo-800 mb-4">✨ 이 UI의 장점</h4>
+          <ul class="text-gray-700 mb-6 space-y-2 leading-relaxed">
+            <li>• <strong>공간을 적게 차지합니다</strong> - 화면이 깔끔해 보입니다</li>
+            <li>• <strong>입력 길이를 암시합니다</strong> - 한 줄이라는 제약이 "짧게 쓰세요"를 자연스럽게 전달합니다</li>
+            <li>• <strong>빠른 입력이 가능합니다</strong> - 여러 줄을 고민할 필요가 없습니다</li>
+            <li>• <strong>모바일 키보드가 적합합니다</strong> - 한 줄 입력용 키보드 레이아웃이 나타납니다</li>
+          </ul>
+
+          <h4 class="text-lg font-semibold text-indigo-800 mb-4">🤔 다른 방식을 쓰면?</h4>
+          <p class="text-gray-700 mb-4 leading-relaxed">
+            <strong>Textarea</strong>를 쓴다면? 사용자는 "여러 줄을 써야 하나?"라고 생각하고,
+            불필요하게 긴 텍스트를 입력할 수 있습니다.
+            한 줄로 충분한 정보(예: 이름, 이메일)에 Textarea를 쓰면 공간 낭비가 됩니다.
+          </p>
+          <p class="text-gray-700 mb-6 leading-relaxed">
+            <strong>선택지</strong>를 쓴다면? "추가 의견"처럼 자유로운 텍스트 입력이 필요한 경우,
+            선택지로 제한하면 사용자의 의견을 제대로 받을 수 없습니다.
+            자유로운 표현이 필요한 질문에는 입력 필드가 필요합니다.
+          </p>
+
+          <h4 class="text-lg font-semibold text-indigo-800 mb-4">📌 실무에서 이런 곳에 쓰입니다</h4>
+          <ul class="text-gray-700 space-y-1 leading-relaxed">
+            <li>• 회원가입: 이름, 이메일, 전화번호</li>
+            <li>• 검색: 검색어 입력</li>
+            <li>• 제목 입력: 게시글 제목, 상품명</li>
+            <li>• 짧은 메시지: 배송 요청사항, 간단한 의견</li>
+            <li>• 필터링: 키워드 입력</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Textarea -->
+      <div class="mb-12 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- 왼쪽: UI -->
+        <div class="p-6 bg-white rounded-xl shadow-md">
+          <h3 class="text-xl font-semibold text-indigo-600 mb-5">② Textarea (여러 줄)</h3>
+          <textarea
+            class="textarea-input w-full p-3 text-lg border-2 border-gray-300 rounded-lg resize-y focus:outline-none focus:border-indigo-600 transition-colors"
+            placeholder="예: 제품이 기대 이상으로 좋았습니다. 다음에도 구매하겠습니다." rows="4" data-question="추가로 하고 싶은 말이 있나요?"
+            data-demo="comment-textarea"></textarea>
+          <div class="result mt-4 p-3 bg-blue-50 border-l-4 border-indigo-600 rounded text-sm text-gray-800 hidden"
+            data-demo="comment-textarea"></div>
+        </div>
+
+        <!-- 오른쪽: 설명 패널 -->
+        <div class="p-6 bg-indigo-50 rounded-xl border-l-4 border-indigo-600">
+          <h4 class="text-lg font-semibold text-indigo-800 mb-4">💡 왜 이 UI를 사용했나요?</h4>
+          <p class="text-gray-700 mb-6 leading-relaxed">
+            긴 텍스트, 예를 들어 <strong>후기, 의견, 설명</strong>처럼
+            여러 줄로 작성해야 하는 내용을 입력할 때 사용합니다.
+            Textarea는 사용자에게 "자세히 써도 됩니다"라는 메시지를 전달합니다.
+            한 줄 입력과 달리, <strong>생각을 정리하고 표현할 공간</strong>을 제공합니다.
+          </p>
+
+          <h4 class="text-lg font-semibold text-indigo-800 mb-4">✨ 이 UI의 장점</h4>
+          <ul class="text-gray-700 mb-6 space-y-2 leading-relaxed">
+            <li>• <strong>긴 텍스트 입력이 가능합니다</strong> - 여러 줄로 자유롭게 작성할 수 있습니다</li>
+            <li>• <strong>생각을 정리할 공간을 제공합니다</strong> - 넓은 입력 영역이 "자세히 써도 됩니다"를 암시합니다</li>
+            <li>• <strong>줄바꿈이 자연스럽습니다</strong> - 문단을 나누거나 구조화된 텍스트를 작성하기 좋습니다</li>
+            <li>• <strong>스크롤이 가능합니다</strong> - 긴 내용도 입력할 수 있습니다</li>
+          </ul>
+
+          <h4 class="text-lg font-semibold text-indigo-800 mb-4">🤔 다른 방식을 쓰면?</h4>
+          <p class="text-gray-700 mb-4 leading-relaxed">
+            <strong>Text Input</strong>을 쓴다면? 사용자는 "한 줄로 써야 하나?"라고 생각하고,
+            긴 의견을 줄여서 입력하게 됩니다.
+            후기나 상세한 의견처럼 자유로운 표현이 필요한 경우, 한 줄 입력은 제약이 됩니다.
+          </p>
+          <p class="text-gray-700 mb-6 leading-relaxed">
+            <strong>선택지</strong>를 쓴다면? "만족", "불만족" 같은 선택지로는 사용자의 진짜 의견을 알 수 없습니다.
+            텍스트 입력은 사용자의 <strong>생생한 목소리</strong>를 들을 수 있게 해줍니다.
+            하지만 입력을 요구하면 사용자는 시간을 들여야 하고, 이는 <strong>포기율</strong>을 높일 수 있습니다.
+          </p>
+
+          <h4 class="text-lg font-semibold text-indigo-800 mb-4">📌 실무에서 이런 곳에 쓰입니다</h4>
+          <ul class="text-gray-700 space-y-1 leading-relaxed">
+            <li>• 후기/리뷰: 상품 후기, 서비스 평가</li>
+            <li>• 문의하기: 고객 문의, 문의 내용</li>
+            <li>• 게시글 작성: 블로그 포스트, 커뮤니티 글</li>
+            <li>• 의견 수렴: 설문조사 자유 의견, 피드백</li>
+            <li>• 설명 입력: 상품 설명, 프로젝트 설명</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 마무리 섹션 -->
+    <section class="mt-16 p-8 bg-gradient-to-r from-indigo-100 to-purple-100 rounded-2xl border-2 border-indigo-300">
+      <h2 class="text-2xl md:text-3xl font-semibold text-gray-800 mb-6 text-center">💭 생각해보기</h2>
+      <div class="space-y-4 text-gray-700 leading-relaxed">
+        <p class="text-lg">
+          같은 질문이라도 <strong>입력 방식에 따라 사용자의 행동은 달라집니다</strong>.
+        </p>
+        <ul class="space-y-2 ml-6">
+          <li>• 선택지를 주면 사용자는 <strong>고민의 범위</strong>를 받습니다</li>
+          <li>• 입력을 요구하면 사용자는 <strong>생각의 시간</strong>이 필요합니다</li>
+          <li>• 시각적 UI는 사용자에게 <strong>암묵적인 가이드</strong>를 제공합니다</li>
+        </ul>
+        <p class="text-lg mt-6 font-semibold text-indigo-800">
+          입력 UI는 단순한 디자인 요소가 아니라, <strong>사용자 행동을 설계하는 도구</strong>입니다.
+        </p>
+        <p class="text-lg">
+          다음에 UI를 설계할 때, "이 질문의 목적은 무엇인가?", "사용자는 어떤 행동을 하길 원하는가?"를 먼저 생각해보세요.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
